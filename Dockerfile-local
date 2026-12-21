@@ -1,0 +1,29 @@
+FROM python:3.14-slim
+
+# PostgreSQL 18 client tools support local database dumps and restores.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates wget && \
+    wget --quiet -O /usr/share/keyrings/postgresql.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc && \
+    echo "deb [signed-by=/usr/share/keyrings/postgresql.asc] https://apt.postgresql.org/pub/repos/apt trixie-pgdg main" > /etc/apt/sources.list.d/pgdg.list && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends postgresql-client-18 && \
+    apt-get purge -y --auto-remove wget && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+COPY requirements/ /app/requirements/
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_LINK_MODE=copy uv pip install -r requirements/dev.txt --system
+
+COPY . /app/
+
+# Make port 8000 available to the world outside this container
+EXPOSE 8000
+
+CMD ["python", "manage.py", "runserver_plus", "0.0.0.0:8000", "--cert-file", ".mock_certs/cert.pem", "--key-file", ".mock_certs/key.pem"]
