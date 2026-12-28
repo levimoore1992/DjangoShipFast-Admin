@@ -13,34 +13,6 @@ from apps.main.consts import ContactStatus
 from apps.main.tasks import notify_by_slack, queue_email
 
 
-class TermsAndConditions(models.Model):
-    """
-    Model for the Terms and Conditions
-    """
-
-    terms = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"Terms And Conditions created at {self.created_at}"
-
-    class Meta:
-        verbose_name = "Terms and Conditions"
-        verbose_name_plural = "Terms and Conditions"
-
-
-class PrivacyPolicy(models.Model):
-    """
-    Model for the Privacy Policy
-    """
-
-    policy = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"Privacy Policy created at {self.created_at}"
-
-
 class Contact(LifecycleModel):
     """
     Model representing a user's contact request.
@@ -73,39 +45,6 @@ class Contact(LifecycleModel):
         Send email notification to admin when a new contact is created.
         """
         notify_by_slack(f"Contact request made with {self.subject}")
-
-
-class SocialMediaLink(models.Model):
-    """
-    Model to store social media links for the organization.
-    """
-
-    platform_name = models.CharField(max_length=100)
-    profile_url = models.URLField()
-    image = models.ImageField(upload_to="social_media_images/")
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return f"{self.platform_name} link"
-
-
-class FAQ(models.Model):
-    """
-    Model for the FAQ
-    """
-
-    question = models.TextField()
-    answer = models.TextField()
-    # variable for faqs that should just show up in the module
-    module = models.BooleanField(default=False)
-
-    def __str__(self):
-        return self.question
-
-    class Meta:
-        verbose_name = "FAQ"
-        verbose_name_plural = "FAQs"
 
 
 class Report(auto_prefetch.Model, TimeStampedModel, LifecycleModel):

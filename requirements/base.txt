@@ -17,9 +17,6 @@ procrastinate[django]~=3.2
 # Authentication
 django-allauth[socialaccount]~=65.10
 
-# For Google reCAPTCHA
-django-recaptcha~=4.1
-
 # For feature flags
 django-waffle~=5.0
 

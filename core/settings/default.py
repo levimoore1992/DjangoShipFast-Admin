@@ -55,7 +55,6 @@ INSTALLED_APPS = [
     "django.contrib.sites",
     "rest_framework",
     # third party apps
-    "django_recaptcha",  # Google Captcha
     "waffle",  # Feature Flags
     "django_ckeditor_5",
     "django_htmx",
@@ -270,12 +269,6 @@ ACCOUNT_SIGNUP_FIELDS = ["email*"]  # Email-only signup, no password
 ACCOUNT_ADAPTER = "apps.users.adapters.CustomAccountAdapter"
 SOCIALACCOUNT_ADAPTER = "apps.users.adapters.CustomSocialAccountAdapter"
 
-
-# Google Captcha Settings
-RECAPTCHA_PRIVATE_KEY = os.getenv("RECAPTCHA_PRIVATE_KEY", "")
-RECAPTCHA_PUBLIC_KEY = os.getenv("RECAPTCHA_PUBLIC_KEY", "")
-# Silencing the error below because we intentionally use the test keys in development
-SILENCED_SYSTEM_CHECKS = ["django_recaptcha.recaptcha_test_key_error"]
 
 # DigitalOcean Spaces settings
 AWS_ACCESS_KEY_ID = os.getenv("DIGITAL_OCEAN_ACCESS_KEY")

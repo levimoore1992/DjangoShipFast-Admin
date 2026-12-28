@@ -1,70 +1,21 @@
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.messages import get_messages
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
 from django.contrib.admin.sites import AdminSite
 from django.urls import reverse
 from django.utils import timezone
 
 from apps.main.consts import ContactStatus
 from apps.main.models import (
-    TermsAndConditions,
     Contact,
     Report,
 )
 from apps.main.admin import (
     ContactAdmin,
-    TermsAndConditionsAdmin,
     ReportAdmin,
 )
 from tests.factories.main import ContactFactory, ReportFactory
 from tests.factories.users import UserFactory
-
-
-class TermsAndConditionsAdminTest(TestCase):
-    """
-    Test suite for the TermsAndConditionsAdmin class.
-    """
-
-    def setUp(self):
-        """
-        Set up the test suite.
-        :return:
-        """
-        super().setUp()
-        self.request_factory = RequestFactory()
-        self.superuser = UserFactory(is_superuser=True)
-        self.regular_user = UserFactory()
-        self.terms_and_conditions = TermsAndConditions.objects.create(terms="test")
-
-    def create_mock_request(self, user):
-        """
-        Create a mock request with the given user.
-        :param user:
-        :return:
-        """
-        request = self.request_factory.get("/fake-url")
-        request.user = user
-        return request
-
-    def test_get_readonly_fields_with_superuser(self):
-        """
-        Test the get_readonly_fields method with a superuser.
-        :return:
-        """
-        request = self.create_mock_request(self.superuser)
-        admin = TermsAndConditionsAdmin(TermsAndConditions, None)
-        readonly_fields = admin.get_readonly_fields(request, self.terms_and_conditions)
-        self.assertEqual(readonly_fields, admin.readonly_fields)
-
-    def test_get_readonly_fields_with_regular_user(self):
-        """
-        Test the get_readonly_fields method with a regular user.
-        :return:
-        """
-        request = self.create_mock_request(self.regular_user)
-        admin = TermsAndConditionsAdmin(TermsAndConditions, None)
-        readonly_fields = admin.get_readonly_fields(request, self.terms_and_conditions)
-        self.assertIn("terms", readonly_fields)
 
 
 class ContactAdminTest(TestCase):

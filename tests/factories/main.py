@@ -3,11 +3,10 @@ from django.contrib.contenttypes.models import ContentType
 from django.utils import timezone
 
 from apps.main.consts import ContactStatus
-from apps.main.models import Notification, Contact, SocialMediaLink
+from apps.main.models import Notification, Contact
 from tests.factories.dummy import DummyFactory
 from tests.factories.users import UserFactory
 from tests.test_app.models import Dummy
-from tests.utils import create_mock_image
 
 
 class ContentTypeFactory(factory.django.DjangoModelFactory):
@@ -56,40 +55,6 @@ class ContactFactory(factory.django.DjangoModelFactory):
     admin_notes = factory.Faker("text")
 
 
-class SocialMediaLinkFactory(factory.django.DjangoModelFactory):
-    """
-    Factory for creating instances of the SocialMedia model for testing.
-    """
-
-    class Meta:
-        model = SocialMediaLink
-
-    platform_name = factory.Faker("word")
-    profile_url = factory.Faker("url")
-
-    # For image, we're generating a simple dummy image
-    @factory.lazy_attribute
-    def image(self):
-        """
-        Create a dummy image (1x1 pixel, black) and return it as a ContentFile.
-        :return: ContentFile
-        """
-
-        return create_mock_image()
-
-
-class FAQFactory(factory.django.DjangoModelFactory):
-    """
-    Factory for creating instances of the FAQ model for testing.
-    """
-
-    class Meta:
-        model = "main.FAQ"
-
-    question = factory.Faker("sentence")
-    answer = factory.Faker("paragraph")
-
-
 class ReportFactory(factory.django.DjangoModelFactory):
     """
     Factory for creating instances of the Report model for testing.
@@ -118,37 +83,3 @@ class MediaLibraryFactory(factory.django.DjangoModelFactory):
     )
     object_id = factory.SelfAttribute("content_object.pk")
     content_object = factory.SubFactory(DummyFactory)
-
-
-class TermsAndConditionsFactory(factory.django.DjangoModelFactory):
-    """
-    Factory for creating TermsAndConditions instances.
-
-    This factory generates TermsAndConditions objects with realistic-looking data
-    for use in tests. It uses Faker to generate plausible content for the terms field.
-    """
-
-    class Meta:
-        model = "main.TermsAndConditions"
-
-    terms = factory.Faker("paragraph", nb_sentences=10)
-    created_at = factory.Faker(
-        "date_time_this_year", tzinfo=timezone.get_current_timezone()
-    )
-
-
-class PrivacyPolicyFactory(factory.django.DjangoModelFactory):
-    """
-    Factory for creating PrivacyPolicy instances.
-
-    This factory generates PrivacyPolicy objects with realistic-looking data
-    for use in tests. It uses Faker to generate plausible content for the policy field.
-    """
-
-    class Meta:
-        model = "main.PrivacyPolicy"
-
-    policy = factory.Faker("paragraph", nb_sentences=15)
-    created_at = factory.Faker(
-        "date_time_this_year", tzinfo=timezone.get_current_timezone()
-    )
