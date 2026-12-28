@@ -6,45 +6,10 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
 from django.urls import reverse
-from django_lifecycle import AFTER_CREATE, BEFORE_CREATE, LifecycleModel, hook
+from django_lifecycle import AFTER_CREATE, LifecycleModel, hook
 from model_utils.models import TimeStampedModel
 
-from apps.main.consts import ContactStatus
-from apps.main.tasks import notify_by_slack, queue_email
-
-
-class Contact(LifecycleModel):
-    """
-    Model representing a user's contact request.
-    """
-
-    name = models.CharField(max_length=255)
-    email = models.EmailField()
-    subject = models.CharField(max_length=255)
-    message = models.TextField()
-    contact_date = models.DateTimeField(auto_now_add=True)
-    status = models.CharField(max_length=15, default=ContactStatus.PENDING.value)
-    resolved_date = models.DateTimeField(null=True, blank=True)
-    type = models.CharField(max_length=50)
-    admin_notes = models.TextField(null=True, blank=True)
-
-    def __str__(self) -> str:
-        """
-        Return a string representation of the model.
-        """
-        return f"{self.name} - {self.subject}"
-
-    class Meta:
-        ordering = ["-contact_date"]
-        verbose_name = "Contact Request"
-        verbose_name_plural = "Contact Requests"
-
-    @hook(BEFORE_CREATE)
-    def notify_admin(self):
-        """
-        Send email notification to admin when a new contact is created.
-        """
-        notify_by_slack(f"Contact request made with {self.subject}")
+from apps.main.tasks import queue_email
 
 
 class Report(auto_prefetch.Model, TimeStampedModel, LifecycleModel):

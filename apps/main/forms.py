@@ -2,11 +2,7 @@ from django_ckeditor_5.widgets import CKEditor5Widget as CKEditorWidget
 from django import forms
 
 
-from .consts import ContactStatus
-from .models import (
-    Notification,
-    Contact,
-)
+from .models import Notification
 
 
 class NotificationAdminForm(forms.ModelForm):
@@ -22,13 +18,3 @@ class NotificationAdminForm(forms.ModelForm):
         widgets = {
             "message": CKEditorWidget(),
         }
-
-
-class ContactAdminForm(forms.ModelForm):
-    """The form for the Contact Us model specifically in the admin."""
-
-    status = forms.ChoiceField(choices=ContactStatus.choices())
-
-    class Meta:
-        model = Contact
-        fields = "__all__"

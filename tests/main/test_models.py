@@ -5,7 +5,6 @@ from django.test import TestCase
 from django.urls import reverse
 
 from apps.main.models import (
-    Contact,
     Notification,
     Report,
 )
@@ -18,27 +17,6 @@ from tests.factories.main import (
 )
 from tests.factories.users import UserFactory
 from tests.utils import create_mock_image
-
-
-class ContactTest(TestCase):
-    """
-    Test the Contact model.
-    """
-
-    def test_creation_and_str(self):
-        """
-        Test the creation and string representation of the Contact model.
-        :return:
-        """
-        contact = Contact.objects.create(
-            name="John Doe",
-            email="john@example.com",
-            subject="Test Subject",
-            message="Test Message",
-            type="General",
-        )
-        self.assertTrue(isinstance(contact, Contact))
-        self.assertEqual(str(contact), "John Doe - Test Subject")
 
 
 class NotificationTest(TestCase):
