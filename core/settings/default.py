@@ -56,7 +56,6 @@ INSTALLED_APPS = [
     "rest_framework",
     # third party apps
     "waffle",  # Feature Flags
-    "django_ckeditor_5",
     "django_htmx",
     "heroicons",
     # auth apps
@@ -102,7 +101,6 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "apps.main.context_processors.notifications",
             ],
             "builtins": [
                 "waffle.templatetags.waffle_tags",
@@ -408,7 +406,6 @@ CKEDITOR_5_CONFIGS = {
         }
     },
 }
-CK_EDITOR_5_UPLOAD_FILE_VIEW_NAME = "ckeditor_upload"
 
 SLACK_BOT_TOKEN = os.getenv("SLACK_BOT_TOKEN")
 SLACK_DEFAULT_CHANNEL = os.getenv("DEFAULT_SLACK_CHANNEL")
