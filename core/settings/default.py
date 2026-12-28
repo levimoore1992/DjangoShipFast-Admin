@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sites",
+    "rest_framework",
     # third party apps
     "django_recaptcha",  # Google Captcha
     "waffle",  # Feature Flags
@@ -227,6 +228,13 @@ AUTH_USER_MODEL = "users.User"
 AUTHENTICATION_BACKENDS = ("allauth.account.auth_backends.AuthenticationBackend",)
 
 LOGIN_URL = "account_login"
+LOGIN_REDIRECT_URL = "/admin/"
+
+REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
+}
 
 LOGIN_REQUIRED_URLS_EXCEPTIONS = [
     r"^/accounts/",  # allauth URLs
