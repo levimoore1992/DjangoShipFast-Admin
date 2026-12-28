@@ -7,7 +7,6 @@ from django.db.models import Value, F
 from django.db.models.functions import Concat
 from django.templatetags.static import static
 
-from apps.main.mixins import CreateMediaLibraryMixin
 
 
 def generate_session_token():
@@ -46,7 +45,7 @@ class UserManager(BaseUserManager):
         return self.create_user(email, password, **extra_fields)
 
 
-class User(CreateMediaLibraryMixin, AbstractUser):
+class User(AbstractUser):
     """An override of the user model to extend any new fields or remove others."""
 
     username = None

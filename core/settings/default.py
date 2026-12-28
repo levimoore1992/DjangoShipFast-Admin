@@ -53,13 +53,11 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sites",
+    "rest_framework",
     # third party apps
-    "django_recaptcha",  # Google Captcha
     "waffle",  # Feature Flags
-    "django_ckeditor_5",
     "django_htmx",
     "heroicons",
-    "django_vite",
     # auth apps
     "allauth",
     "allauth.account",
@@ -103,7 +101,6 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "apps.main.context_processors.notifications",
             ],
             "builtins": [
                 "waffle.templatetags.waffle_tags",
@@ -155,18 +152,6 @@ DATETIME_FORMAT = "P j/n/y"  # Combination of both time and date.
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
-
-DJANGO_VITE = {
-    "default": {
-        "dev_mode": DEBUG,
-        "dev_server_port": 5173,
-        "dev_server_host": "localhost",
-        "static_url_prefix": "vite/",
-        "dev_server_protocol": "https",
-    }
-}
-
-VITE_APP_DIR = ROOT_DIR / "frontend"
 
 
 STATIC_URL = "static/"
@@ -227,6 +212,13 @@ AUTH_USER_MODEL = "users.User"
 AUTHENTICATION_BACKENDS = ("allauth.account.auth_backends.AuthenticationBackend",)
 
 LOGIN_URL = "account_login"
+LOGIN_REDIRECT_URL = "/admin/"
+
+REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
+}
 
 LOGIN_REQUIRED_URLS_EXCEPTIONS = [
     r"^/accounts/",  # allauth URLs
@@ -275,12 +267,6 @@ ACCOUNT_SIGNUP_FIELDS = ["email*"]  # Email-only signup, no password
 ACCOUNT_ADAPTER = "apps.users.adapters.CustomAccountAdapter"
 SOCIALACCOUNT_ADAPTER = "apps.users.adapters.CustomSocialAccountAdapter"
 
-
-# Google Captcha Settings
-RECAPTCHA_PRIVATE_KEY = os.getenv("RECAPTCHA_PRIVATE_KEY", "")
-RECAPTCHA_PUBLIC_KEY = os.getenv("RECAPTCHA_PUBLIC_KEY", "")
-# Silencing the error below because we intentionally use the test keys in development
-SILENCED_SYSTEM_CHECKS = ["django_recaptcha.recaptcha_test_key_error"]
 
 # DigitalOcean Spaces settings
 AWS_ACCESS_KEY_ID = os.getenv("DIGITAL_OCEAN_ACCESS_KEY")
@@ -420,7 +406,6 @@ CKEDITOR_5_CONFIGS = {
         }
     },
 }
-CK_EDITOR_5_UPLOAD_FILE_VIEW_NAME = "ckeditor_upload"
 
 SLACK_BOT_TOKEN = os.getenv("SLACK_BOT_TOKEN")
 SLACK_DEFAULT_CHANNEL = os.getenv("DEFAULT_SLACK_CHANNEL")

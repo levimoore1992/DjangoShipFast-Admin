@@ -37,7 +37,7 @@ DEBUG_TOOLBAR_PANELS = [
 TEMPLATES[0]["DIRS"].append(BASE_DIR / "debug" / "templates")
 
 # For django hijack to redirect home after hijacking
-LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL = "/admin/"
 
 STORAGES = {
     "default": {

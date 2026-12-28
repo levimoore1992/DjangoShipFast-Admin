@@ -1,10 +1,8 @@
 from django.db import models
 
-from apps.main.mixins import CreateMediaLibraryMixin
-from apps.main.models import ReportableObject
 
 
-class Dummy(CreateMediaLibraryMixin, ReportableObject):
+class Dummy(models.Model):
     """
     A dummy model for testing purposes to test for other models with ContentType fields
     that we don't want dependent on other models.
@@ -14,5 +12,6 @@ class Dummy(CreateMediaLibraryMixin, ReportableObject):
 
     """
 
+    active = models.BooleanField(default=True)
     name = models.CharField(max_length=50)
     image = models.ImageField(upload_to="dummy_images/")

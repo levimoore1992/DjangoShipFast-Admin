@@ -1,5 +1,7 @@
-# DjangoShipFast
-Django boilerplate to get started quickly
+# DjangoShipFast-API
+API-first Django boilerplate with custom Django Admin.
+
+The root and `/api/health/` return JSON liveness responses. Django Admin and OAuth routes remain available. Public content pages are no longer routed. API views should use Django REST Framework with authenticated permissions by default.
 
 ## Setup
 The application assumes you will have a main or core piece of the application

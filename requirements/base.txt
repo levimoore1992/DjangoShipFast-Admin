@@ -1,5 +1,6 @@
 # Core libraries
 Django~=6.1.0
+djangorestframework>=3.16,<4
 psycopg~=3.3
 Pillow~=12.0
 requests~=2.34
@@ -16,9 +17,6 @@ procrastinate[django]~=3.2
 # Authentication
 django-allauth[socialaccount]~=65.10
 
-# For Google reCAPTCHA
-django-recaptcha~=4.1
-
 # For feature flags
 django-waffle~=5.0
 
@@ -33,9 +31,6 @@ slack-sdk~=3.35
 
 # icons for the app
 heroicons~=2.11
-
-# For modularizing css and javascript
-django-vite~=3.1
 
 # For payments
 stripe~=15.3
