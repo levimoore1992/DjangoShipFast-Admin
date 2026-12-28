@@ -1,5 +1,6 @@
 # Core libraries
 Django~=6.1.0
+djangorestframework~=3.17
 psycopg~=3.3
 Pillow~=12.0
 requests~=2.34
