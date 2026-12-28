@@ -32,28 +32,6 @@ services:
         env_file:
             -   .env
 
-    frontend:
-        build:
-            context: .
-            dockerfile: Dockerfile
-            target: frontend-development
-            args:
-                NODE_VERSION: "23"
-        volumes:
-            - ./frontend/package.json:/app/frontend/package.json
-            - ./frontend/package-lock.json:/app/frontend/package-lock.json
-            - ./frontend/src:/app/frontend/src
-            - ./frontend/vite.config.mjs:/app/frontend/vite.config.mjs:ro
-            - ./templates:/app/templates:ro
-            - ./apps:/app/apps:ro
-            - ./.mock_certs:/app/.mock_certs:ro
-            - ./static/vite:/app/static/vite
-        environment:
-            - ROLLUP_SKIP_NODE_RESOLUTION=true
-            - NODE_OPTIONS=--max-old-space-size=4096
-        ports:
-            - "5173:5173"
-
     procrastinate-worker:
         build:
             context: .
